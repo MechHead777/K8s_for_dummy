@@ -9,14 +9,16 @@ spec:
   selector:
     matchLabels:
       app: test
-  strategy: {}
   template:
     metadata:
       labels:
         app: test
     spec:
       containers:
-      - image: nginx
-        name: nginx
-        resources: {}
-status: {}
+        - image: nginx:1.28
+          name: nginx
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
